@@ -19,6 +19,7 @@
 
   <p>
     <a href="https://unnati9319-art.github.io/interactup-nexus/">Live Website</a> ·
+    <a href="./docs/InteractUp_Nexus_Walkthrough.mp4">Walkthrough Video (MP4)</a> ·
     <a href="./docs/InteractUp_Nexus_Presentation.pdf">Presentation Deck (PDF)</a> ·
     <a href="./docs/InteractUp_Nexus_Presentation.pptx">Presentation Deck (PPTX)</a> ·
     <a href="#-previous-vs-new--visual-comparison">Before vs. After</a> ·
