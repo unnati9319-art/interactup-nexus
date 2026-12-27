@@ -41,7 +41,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
         subtitle: 'Practice impromptu speaking with real-time vocal diagnostics',
         tag: 'Tool',
         target: 'speak',
-        icon: <Mic className="h-4 w-4 text-brand-violet" />,
+        icon: <Mic className="h-4 w-4 text-brand-violet dark:text-violet-400" />,
       },
       {
         id: 'go-match',
@@ -49,7 +49,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
         subtitle: 'Find the right free weekly batch or builder circle for your goals',
         tag: 'Discovery',
         target: 'circles',
-        icon: <Compass className="h-4 w-4 text-emerald-600" />,
+        icon: <Compass className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />,
       },
       {
         id: 'go-arena',
@@ -57,7 +57,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
         subtitle: 'Inspect block conquests, rankings, and validate IU-CERT credentials',
         tag: 'Verification',
         target: 'arena',
-        icon: <Trophy className="h-4 w-4 text-amber-600" />,
+        icon: <Trophy className="h-4 w-4 text-amber-600 dark:text-amber-400" />,
       },
       {
         id: 'go-immersion',
@@ -65,7 +65,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
         subtitle: 'Estimate a 2–7 day New Delhi cohort or request a college chapter',
         tag: 'Campuses',
         target: 'leadership',
-        icon: <ShieldCheck className="h-4 w-4 text-orange-600" />,
+        icon: <ShieldCheck className="h-4 w-4 text-orange-600 dark:text-orange-400" />,
       },
       {
         id: 'go-committee',
@@ -73,7 +73,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
         subtitle: 'Meet the 2026–2027 student leaders running InteractUp operations',
         tag: 'Governance',
         target: 'leadership',
-        icon: <Users className="h-4 w-4 text-indigo-600" />,
+        icon: <Users className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />,
       },
     ];
 
@@ -83,7 +83,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
       subtitle: `${init.cost} · ${init.cadence} — ${init.shortTag}`,
       tag: 'Program',
       target: 'circles',
-      icon: <Compass className="h-4 w-4 text-ink-500" />,
+      icon: <Compass className="h-4 w-4 text-ink-500 dark:text-stone-400" />,
     }));
 
     return [...base, ...programActions];
@@ -108,24 +108,24 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xl"
+        className="w-full max-w-xl overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-2xl dark:border-stone-800 dark:bg-ink-900"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-stone-200 px-4 py-3.5">
-          <Search className="h-4 w-4 text-ink-500" />
+        <div className="flex items-center gap-3 border-b border-stone-200 px-4 py-3.5 dark:border-stone-800">
+          <Search className="h-4 w-4 text-ink-500 dark:text-stone-400" />
           <input
             type="text"
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search programs, Speak Studio, certificates, campus chapters..."
-            className="w-full bg-transparent text-sm text-ink-900 placeholder:text-ink-500 focus:outline-none"
+            className="w-full bg-transparent text-sm text-ink-900 placeholder:text-ink-500 focus:outline-none dark:text-white dark:placeholder:text-stone-400"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close search"
-            className="rounded-md p-1 text-ink-500 hover:bg-stone-100 hover:text-ink-900"
+            className="rounded-md p-1 text-ink-500 hover:bg-stone-100 hover:text-ink-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
@@ -133,8 +133,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
 
         <div className="max-h-80 overflow-y-auto p-2">
           {filtered.length === 0 ? (
-            <p className="px-4 py-8 text-center text-sm text-ink-500">
-              No matching InteractUp program found for "{query}".
+            <p className="px-4 py-8 text-center text-sm text-ink-500 dark:text-stone-400">
+              No matching InteractUp program found for &ldquo;{query}&rdquo;.
             </p>
           ) : (
             filtered.map((item) => (
@@ -146,29 +146,29 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, o
                   onClose();
                   setQuery('');
                 }}
-                className="flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition hover:bg-stone-100"
+                className="flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition hover:bg-stone-100 dark:hover:bg-stone-800/80"
               >
                 <div className="flex items-center gap-3">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-stone-200 bg-paper-50">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-stone-200 bg-paper-50 dark:border-stone-700 dark:bg-stone-800">
                     {item.icon}
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-ink-900">{item.title}</p>
-                    <p className="line-clamp-1 text-xs text-ink-500">{item.subtitle}</p>
+                    <p className="text-sm font-semibold text-ink-900 dark:text-white">{item.title}</p>
+                    <p className="line-clamp-1 text-xs text-ink-500 dark:text-stone-400">{item.subtitle}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-ink-500">
+                  <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-ink-500 dark:bg-stone-800 dark:text-stone-300">
                     {item.tag}
                   </span>
-                  <ArrowRight className="h-3.5 w-3.5 text-ink-500" />
+                  <ArrowRight className="h-3.5 w-3.5 text-ink-500 dark:text-stone-400" />
                 </div>
               </button>
             ))
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-stone-100 bg-paper-50 px-4 py-2 text-[11px] text-ink-500">
+        <div className="flex items-center justify-between border-t border-stone-100 bg-paper-50 px-4 py-2 text-[11px] text-ink-500 dark:border-stone-800 dark:bg-ink-950 dark:text-stone-400">
           <span>Replaced 12 hidden sidebar links with instant discovery</span>
           <span>ESC to close</span>
         </div>

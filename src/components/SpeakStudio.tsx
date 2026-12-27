@@ -344,21 +344,21 @@ export const SpeakStudio: React.FC<SpeakStudioProps> = ({ onNavigate }) => {
       {/* Header explaining why this is front-and-center */}
       <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/30">
             <Sparkles className="h-3.5 w-3.5" />
             <span>Stage Anxiety Annihilator · Interactive Studio</span>
           </span>
-          <h1 className="mt-3 font-display text-3xl font-extrabold text-ink-900 sm:text-4xl">
+          <h1 className="mt-3 font-display text-3xl font-extrabold text-ink-900 dark:text-white sm:text-4xl">
             The 30-Second Speak Studio
           </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-700 sm:text-base">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-700 dark:text-stone-300 sm:text-base">
             Pick a real InteractUp round format, speak for 30 seconds (or test with 1-click Demo
             Simulation), and get instant pace, filler-word, and structure diagnostics.
           </p>
         </div>
 
         {/* Mode selector */}
-        <div className="flex flex-wrap gap-1.5 rounded-2xl border border-stone-200 bg-white p-1.5 shadow-sm">
+        <div className="flex flex-wrap gap-1.5 rounded-2xl border border-stone-200 bg-white p-1.5 shadow-sm dark:border-stone-800 dark:bg-ink-900">
           {(['JAM', 'Mock Press', 'Turncoat Debate', 'Startup Pitch'] as SpeakPrompt['mode'][]).map(
             (mode) => (
               <button
@@ -373,8 +373,8 @@ export const SpeakStudio: React.FC<SpeakStudioProps> = ({ onNavigate }) => {
                 }}
                 className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
                   selectedMode === mode
-                    ? 'bg-ink-900 text-white'
-                    : 'text-ink-700 hover:bg-stone-100 disabled:opacity-50'
+                    ? 'bg-ink-900 text-white dark:bg-white dark:text-ink-950'
+                    : 'text-ink-700 hover:bg-stone-100 disabled:opacity-50 dark:text-stone-300 dark:hover:bg-stone-800'
                 }`}
               >
                 {mode}

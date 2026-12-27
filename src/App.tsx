@@ -42,9 +42,34 @@ function getInitialSection(): NavSection {
   return HASH_TO_SECTION[h] || 'home';
 }
 
+function getInitialTheme(): 'light' | 'dark' {
+  if (typeof window === 'undefined') return 'light';
+  const params = new URLSearchParams(window.location.search);
+  const qt = params.get('theme');
+  if (qt === 'dark' || qt === 'light') return qt;
+  const saved = localStorage.getItem('interactup_theme');
+  if (saved === 'dark' || saved === 'light') return saved;
+  return 'light';
+}
+
 export function App() {
   const [section, setSection] = useState<NavSection>(getInitialSection);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    try {
+      localStorage.setItem('interactup_theme', theme);
+    } catch {}
+  }, [theme]);
+
+  const toggleTheme = () => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
 
   const navigateTo = (next: NavSection) => {
     setSection(next);
@@ -77,11 +102,13 @@ export function App() {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-paper-50 text-ink-900">
+    <div className="flex min-h-screen flex-col bg-paper-50 text-ink-900 transition-colors duration-200 dark:bg-ink-950 dark:text-stone-100">
       <Navbar
         activeSection={section}
         onNavigate={navigateTo}
         onOpenSearch={() => setSearchOpen(true)}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       <main className="flex-1">
@@ -91,7 +118,7 @@ export function App() {
         {section === 'arena' && (
           <Suspense
             fallback={
-              <div className="mx-auto max-w-7xl px-4 py-16 text-center text-sm text-ink-500">
+              <div className="mx-auto max-w-7xl px-4 py-16 text-center text-sm text-ink-500 dark:text-stone-400">
                 Loading 3D Streak Arena...
               </div>
             }

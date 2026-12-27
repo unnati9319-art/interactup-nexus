@@ -209,30 +209,30 @@ export const StreakArena3D: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 ring-1 ring-amber-200">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 ring-1 ring-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/30">
             <Trophy className="h-3.5 w-3.5" />
             <span>Progressive Conquest &amp; Verified Credentials</span>
           </span>
-          <h1 className="mt-3 font-display text-3xl font-extrabold text-ink-900 sm:text-4xl">
+          <h1 className="mt-3 font-display text-3xl font-extrabold text-ink-900 dark:text-white sm:text-4xl">
             Streak Arena 3D &amp; Certificate Registry
           </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-700">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-700 dark:text-stone-300">
             Winning weekend speaking showcases mints territory blocks on the 3D Arena landmass,
             while 1v1 debate challenges let speakers capture rival territory. HR &amp; colleges
             can verify any achievement ID below.
           </p>
         </div>
 
-        <div className="flex items-center gap-3 rounded-2xl border border-stone-200 bg-white px-4 py-2.5 shadow-sm">
+        <div className="flex items-center gap-3 rounded-2xl border border-stone-200 bg-white px-4 py-2.5 shadow-sm dark:border-stone-800 dark:bg-ink-900">
           <div>
-            <div className="font-mono text-[10px] uppercase tracking-wider text-ink-500">
+            <div className="font-mono text-[10px] uppercase tracking-wider text-ink-500 dark:text-stone-400">
               Season Blocks Minted
             </div>
-            <div className="font-display text-lg font-extrabold text-ink-900 tabular-nums">
-              71 <span className="text-xs font-medium text-ink-500">/ 10,000 Frontier Slots</span>
+            <div className="font-display text-lg font-extrabold text-ink-900 tabular-nums dark:text-white">
+              71 <span className="text-xs font-medium text-ink-500 dark:text-stone-400">/ 10,000 Frontier Slots</span>
             </div>
           </div>
-          <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
+          <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">
             Active Season
           </span>
         </div>
@@ -303,46 +303,48 @@ export const StreakArena3D: React.FC = () => {
         {/* Selected Block / Player Inspector + Certificate Verifier */}
         <div className="flex flex-col gap-5 lg:col-span-5">
           {/* Player Territory Card */}
-          <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
+          <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-ink-900">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="rounded-full bg-violet-50 px-2.5 py-0.5 font-mono text-[11px] font-bold text-brand-violet">
+                <span className="rounded-full bg-violet-50 px-2.5 py-0.5 font-mono text-[11px] font-bold text-brand-violet dark:bg-violet-500/20 dark:text-violet-300">
                   RANK #{selectedPlayer.rank} TERRITORY
                 </span>
-                <h2 className="mt-2 font-display text-2xl font-extrabold text-ink-900">
+                <h2 className="mt-2 font-display text-2xl font-extrabold text-ink-900 dark:text-white">
                   {selectedPlayer.name}
                 </h2>
-                <p className="text-xs font-medium text-ink-500">{selectedPlayer.campus}</p>
+                <p className="text-xs font-medium text-ink-500 dark:text-stone-400">
+                  {selectedPlayer.campus}
+                </p>
               </div>
-              <div className="flex items-center gap-1 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800">
+              <div className="flex items-center gap-1 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
                 <Flame className="h-3.5 w-3.5 text-orange-500" />
                 <span>{selectedPlayer.streakDays}d Streak</span>
               </div>
             </div>
 
             <div className="mt-5 grid grid-cols-3 gap-3">
-              <div className="rounded-xl border border-stone-200 bg-paper-50 p-3 text-center">
-                <div className="font-mono text-xl font-extrabold text-ink-900">
+              <div className="rounded-xl border border-stone-200 bg-paper-50 p-3 text-center dark:border-stone-800 dark:bg-ink-950">
+                <div className="font-mono text-xl font-extrabold text-ink-900 dark:text-white">
                   {selectedPlayer.blocks}
                 </div>
-                <div className="text-[11px] text-ink-500">Blocks</div>
+                <div className="text-[11px] text-ink-500 dark:text-stone-400">Blocks</div>
               </div>
-              <div className="rounded-xl border border-stone-200 bg-paper-50 p-3 text-center">
-                <div className="font-mono text-xl font-extrabold text-ink-900">
+              <div className="rounded-xl border border-stone-200 bg-paper-50 p-3 text-center dark:border-stone-800 dark:bg-ink-950">
+                <div className="font-mono text-xl font-extrabold text-ink-900 dark:text-white">
                   {selectedPlayer.centralEvents}
                 </div>
-                <div className="text-[11px] text-ink-500">Central Wins</div>
+                <div className="text-[11px] text-ink-500 dark:text-stone-400">Central Wins</div>
               </div>
-              <div className="rounded-xl border border-stone-200 bg-paper-50 p-3 text-center">
-                <div className="font-mono text-xl font-extrabold text-ink-900">
+              <div className="rounded-xl border border-stone-200 bg-paper-50 p-3 text-center dark:border-stone-800 dark:bg-ink-950">
+                <div className="font-mono text-xl font-extrabold text-ink-900 dark:text-white">
                   {selectedPlayer.opponentsDefeated}
                 </div>
-                <div className="text-[11px] text-ink-500">1v1 Wins</div>
+                <div className="text-[11px] text-ink-500 dark:text-stone-400">1v1 Wins</div>
               </div>
             </div>
 
-            <p className="mt-4 rounded-xl bg-stone-50 px-3.5 py-2.5 text-xs text-ink-700">
-              <span className="font-semibold text-ink-900">Latest Capture:</span>{' '}
+            <p className="mt-4 rounded-xl bg-stone-50 px-3.5 py-2.5 text-xs text-ink-700 dark:bg-stone-800/70 dark:text-stone-300">
+              <span className="font-semibold text-ink-900 dark:text-white">Latest Capture:</span>{' '}
               {selectedPlayer.recentEvent}
             </p>
 
@@ -350,7 +352,7 @@ export const StreakArena3D: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setChallengedPlayer(selectedPlayer.name)}
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-ink-900 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-brand-violet"
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-ink-900 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-brand-violet dark:bg-white dark:text-ink-950 dark:hover:bg-violet-400"
               >
                 <Swords className="h-3.5 w-3.5" />
                 <span>Send 1v1 Speaking Challenge</span>
@@ -359,14 +361,14 @@ export const StreakArena3D: React.FC = () => {
                 href={OFFICIAL_LINKS.whatsappCommunity}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-xl border border-stone-300 px-3.5 py-2.5 text-xs font-semibold text-ink-700 hover:border-ink-900"
+                className="rounded-xl border border-stone-300 px-3.5 py-2.5 text-xs font-semibold text-ink-700 hover:border-ink-900 dark:border-stone-700 dark:text-stone-200 dark:hover:border-stone-500"
               >
                 Enter Next Event
               </a>
             </div>
 
             {challengedPlayer === selectedPlayer.name && (
-              <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-900">
+              <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-200">
                 1v1 JAM/Debate challenge request queued for <strong>{selectedPlayer.name}</strong>!
                 Join the weekend WhatsApp Arena to lock your match slot.
               </div>
@@ -374,14 +376,14 @@ export const StreakArena3D: React.FC = () => {
           </div>
 
           {/* Instant Certificate ID Verifier */}
-          <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
+          <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-ink-900">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="h-5 w-5 text-emerald-600" />
-              <h3 className="font-display text-lg font-bold text-ink-900">
+              <ShieldCheck className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+              <h3 className="font-display text-lg font-bold text-ink-900 dark:text-white">
                 Verify Certificate by ID
               </h3>
             </div>
-            <p className="mt-1 text-xs text-ink-500">
+            <p className="mt-1 text-xs text-ink-500 dark:text-stone-400">
               For recruiters, universities &amp; placement cells. Exact ID lookup prevents duplicate-name confusion.
             </p>
 
@@ -391,11 +393,11 @@ export const StreakArena3D: React.FC = () => {
                 value={certQuery}
                 onChange={(e) => setCertQuery(e.target.value)}
                 placeholder="e.g. IU-CERT-2026-0001"
-                className="w-full rounded-xl border border-stone-300 px-3.5 py-2 font-mono text-xs text-ink-900 focus:border-brand-violet focus:outline-none"
+                className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2 font-mono text-xs text-ink-900 focus:border-brand-violet focus:outline-none dark:border-stone-700 dark:bg-ink-950 dark:text-white"
               />
               <button
                 type="submit"
-                className="shrink-0 rounded-xl bg-brand-violet px-4 py-2 text-xs font-bold text-white hover:bg-violet-800"
+                className="shrink-0 rounded-xl bg-brand-violet px-4 py-2 text-xs font-bold text-white hover:bg-violet-800 dark:bg-violet-600 dark:hover:bg-violet-500"
               >
                 Verify
               </button>
@@ -412,7 +414,7 @@ export const StreakArena3D: React.FC = () => {
                     const found = ARENA_PLAYERS.find((p) => p.certId === sample);
                     setCertResult(found || null);
                   }}
-                  className="rounded-full bg-stone-100 px-2.5 py-0.5 font-mono text-[10px] font-medium text-ink-700 hover:bg-violet-100 hover:text-brand-violet"
+                  className="rounded-full bg-stone-100 px-2.5 py-0.5 font-mono text-[10px] font-medium text-ink-700 hover:bg-violet-100 hover:text-brand-violet dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-violet-500/20 dark:hover:text-violet-300"
                 >
                   {sample}
                 </button>
@@ -420,20 +422,20 @@ export const StreakArena3D: React.FC = () => {
             </div>
 
             {certResult && certResult !== 'not_found' && (
-              <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-xs">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+              <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-xs dark:border-emerald-500/30 dark:bg-emerald-500/15">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
                 <div>
-                  <div className="font-bold text-emerald-950">
+                  <div className="font-bold text-emerald-950 dark:text-emerald-200">
                     Verified Authentic · {certResult.name} ({certResult.campus})
                   </div>
-                  <div className="mt-0.5 text-emerald-800">
+                  <div className="mt-0.5 text-emerald-800 dark:text-emerald-300">
                     Event: {certResult.recentEvent} · {certResult.blocks} Arena Blocks Earned
                   </div>
                 </div>
               </div>
             )}
             {certResult === 'not_found' && (
-              <div className="mt-3 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">
+              <div className="mt-3 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800 dark:border-rose-500/30 dark:bg-rose-500/15 dark:text-rose-200">
                 No matching record for <span className="font-mono font-bold">{certQuery}</span>. Try
                 one of the verified sample IDs above.
               </div>
@@ -443,33 +445,35 @@ export const StreakArena3D: React.FC = () => {
       </div>
 
       {/* Conquest Leaderboard */}
-      <section className="overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm">
-        <div className="flex flex-col justify-between gap-3 border-b border-stone-200 p-6 sm:flex-row sm:items-center">
+      <section className="overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm dark:border-stone-800 dark:bg-ink-900">
+        <div className="flex flex-col justify-between gap-3 border-b border-stone-200 p-6 dark:border-stone-800 sm:flex-row sm:items-center">
           <div className="flex items-center gap-2">
-            <Award className="h-5 w-5 text-brand-violet" />
+            <Award className="h-5 w-5 text-brand-violet dark:text-violet-400" />
             <div>
-              <h2 className="font-display text-xl font-bold text-ink-900">Conquest Leaderboard</h2>
-              <p className="text-xs text-ink-500">
+              <h2 className="font-display text-xl font-bold text-ink-900 dark:text-white">
+                Conquest Leaderboard
+              </h2>
+              <p className="text-xs text-ink-500 dark:text-stone-400">
                 Official Rank: Blocks Owned → Unique Opponents Defeated → Central Events Won
               </p>
             </div>
           </div>
 
           <div className="relative w-full sm:w-64">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-ink-500" />
+            <Search className="absolute left-3 top-2.5 h-4 w-4 text-ink-500 dark:text-stone-400" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search speaker or campus..."
-              className="w-full rounded-xl border border-stone-300 py-2 pl-9 pr-3 text-xs text-ink-900 focus:border-brand-violet focus:outline-none"
+              className="w-full rounded-xl border border-stone-300 bg-white py-2 pl-9 pr-3 text-xs text-ink-900 focus:border-brand-violet focus:outline-none dark:border-stone-700 dark:bg-ink-950 dark:text-white"
             />
           </div>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-paper-50 text-xs font-semibold uppercase tracking-wider text-ink-500">
+            <thead className="bg-paper-50 text-xs font-semibold uppercase tracking-wider text-ink-500 dark:bg-ink-950 dark:text-stone-400">
               <tr>
                 <th className="px-6 py-3">Rank</th>
                 <th className="px-6 py-3">Speaker</th>
@@ -480,28 +484,36 @@ export const StreakArena3D: React.FC = () => {
                 <th className="px-6 py-3 text-right">Certificate ID</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-stone-100 dark:divide-stone-800">
               {filteredPlayers.map((p) => (
                 <tr
                   key={p.rank}
                   onClick={() => setSelectedRank(p.rank)}
                   className={`cursor-pointer transition ${
-                    selectedRank === p.rank ? 'bg-violet-50/70' : 'hover:bg-stone-50'
+                    selectedRank === p.rank
+                      ? 'bg-violet-50/70 dark:bg-violet-500/15'
+                      : 'hover:bg-stone-50 dark:hover:bg-stone-800/60'
                   }`}
                 >
-                  <td className="px-6 py-3.5 font-mono font-bold text-ink-900">#{p.rank}</td>
-                  <td className="px-6 py-3.5 font-semibold text-ink-900">{p.name}</td>
-                  <td className="px-6 py-3.5 text-xs text-ink-700">{p.campus}</td>
-                  <td className="px-6 py-3.5 text-right font-mono font-bold text-brand-violet">
+                  <td className="px-6 py-3.5 font-mono font-bold text-ink-900 dark:text-white">
+                    #{p.rank}
+                  </td>
+                  <td className="px-6 py-3.5 font-semibold text-ink-900 dark:text-white">
+                    {p.name}
+                  </td>
+                  <td className="px-6 py-3.5 text-xs text-ink-700 dark:text-stone-300">
+                    {p.campus}
+                  </td>
+                  <td className="px-6 py-3.5 text-right font-mono font-bold text-brand-violet dark:text-violet-400">
                     {p.blocks}
                   </td>
-                  <td className="px-6 py-3.5 text-right font-mono text-ink-700">
+                  <td className="px-6 py-3.5 text-right font-mono text-ink-700 dark:text-stone-300">
                     {p.centralEvents}
                   </td>
-                  <td className="px-6 py-3.5 text-right font-mono text-ink-700">
+                  <td className="px-6 py-3.5 text-right font-mono text-ink-700 dark:text-stone-300">
                     {p.opponentsDefeated}
                   </td>
-                  <td className="px-6 py-3.5 text-right font-mono text-xs text-ink-500">
+                  <td className="px-6 py-3.5 text-right font-mono text-xs text-ink-500 dark:text-stone-400">
                     {p.certId}
                   </td>
                 </tr>
