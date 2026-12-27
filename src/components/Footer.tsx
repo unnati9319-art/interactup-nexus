@@ -178,7 +178,19 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-stone-200 pt-6 text-xs text-ink-500 sm:flex-row">
           <p>InteractUp Nexus Reimagination · Built for real-world adoption &amp; Round 1 Submission.</p>
-          <p>All existing WhatsApp hubs, Google Forms &amp; IU-CERT workflows preserved.</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href="https://github.com/unnati9319-art/interactup-nexus"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 font-semibold text-brand-violet hover:underline"
+            >
+              <span>Open-Source Repository (GitHub)</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+            <span>·</span>
+            <span>All WhatsApp hubs, Google Forms &amp; IU-CERT workflows preserved.</span>
+          </div>
         </div>
       </div>
     </footer>
